@@ -10627,13 +10627,14 @@ ZYMIN
                     guesses.push(currentGuess);
                     currentGuess = "";
                     if (guesses.length === rows) {
-                        statusEl.textContent = "Out of tries. Start a new game to try again.";
+                        statusEl.textContent = "Out of tries. Try again!";
                         gameOver = true;
                         waitingForNextWord = false;
                         modalMode = "restart";
-                        modalMessage.textContent = "Out of tries. Start a new game to try again.";
-                        modalReveal.textContent = "";
-                        modalReveal.classList.add("hidden");
+                        completedPhrase = false;
+                        modalMessage.textContent = "Out of tries. Try again!";
+                        modalReveal.textContent = "Word: " + answer + " | Hidden message: " + sequence.join(" ");
+                        modalReveal.classList.remove("hidden");
                         modalBtn.textContent = "Play Again";
                         homeBtn.classList.add("hidden");
                         congratsModal.classList.remove("hidden");
